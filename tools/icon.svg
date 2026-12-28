@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>TV Remote</title>
+  <rect width="256" height="256" rx="56" fill="#27272a"  />
+  <rect x="82" y="18" width="92" height="220" rx="46.0" fill="#fafafa"  />
+  <circle cx="128.0" cy="82" r="34" fill="#d4d4d8" />
+  <polyline points="121.2,64.3 128.0,57.5 134.8,64.3" fill="none" stroke="#3f3f46" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(0 128.0 82)" />
+  <polyline points="121.2,64.3 128.0,57.5 134.8,64.3" fill="none" stroke="#3f3f46" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90 128.0 82)" />
+  <polyline points="121.2,64.3 128.0,57.5 134.8,64.3" fill="none" stroke="#3f3f46" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 128.0 82)" />
+  <polyline points="121.2,64.3 128.0,57.5 134.8,64.3" fill="none" stroke="#3f3f46" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(270 128.0 82)" />
+  <circle cx="128.0" cy="82" r="6.8" fill="#fafafa" />
+  <circle cx="109.0" cy="142" r="11" fill="#d4d4d8" />
+  <circle cx="109.0" cy="172" r="11" fill="#d4d4d8" />
+  <circle cx="109.0" cy="202" r="11" fill="#d4d4d8" />
+  <circle cx="147.0" cy="142" r="11" fill="#d4d4d8" />
+  <circle cx="147.0" cy="172" r="11" fill="#d4d4d8" />
+  <circle cx="147.0" cy="202" r="11" fill="#f97316" />
+</svg>

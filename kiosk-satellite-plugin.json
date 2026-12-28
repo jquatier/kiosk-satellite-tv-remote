@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "tv-remote",
+  "name": "TV Remote",
+  "version": "0.1.0",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.29",
+  "entryClass": "io.github.jquatier.tvremote.TvRemotePlugin",
+  "description": "A universal remote for native dashboards, controlling a TV through Home Assistant. Works with Android TV and Google TV through the Android TV Remote integration. D-pad or swipe touchpad with hold to repeat, volume, media keys, app launchers, a keyboard and the rest of the keys, each on the card or in a popup. Also a full-screen remote, a TV Room dashboard to start from and actions for gestures and shortcuts.",
+  "author": "jquatier",
+  "license": "Apache-2.0",
+  "capabilities": [
+    "dashboard.card",
+    "dashboard.template",
+    "view",
+    "ha",
+    "host.read"
+  ],
+  "settings": [
+    {
+      "key": "apps",
+      "type": "list",
+      "title": "Apps",
+      "group": "Apps",
+      "addTitle": "Add app",
+      "maxItems": 16,
+      "description": "The apps every TV Remote card and the full-screen remote show, in this order. Remove the ones you do not use.",
+      "row": {
+        "title": "app",
+        "subtitle": [
+          "label",
+          "link",
+          "tv"
+        ],
+        "icon": "icon"
+      },
+      "default": [
+        {
+          "app": "YouTube"
+        },
+        {
+          "app": "Netflix"
+        },
+        {
+          "app": "Prime Video"
+        },
+        {
+          "app": "Disney+"
+        }
+      ],
+      "fields": [
+        {
+          "key": "app",
+          "type": "select",
+          "title": "App",
+          "options": [
+            "YouTube",
+            "Netflix",
+            "Prime Video",
+            "Disney+",
+            "Plex",
+            "Max",
+            "Hulu",
+            "Apple TV",
+            "YouTube TV",
+            "Spotify",
+            "Twitch",
+            "Peacock",
+            "Discovery+",
+            "Crunchyroll",
+            "Tubi",
+            "PBS",
+            "BritBox",
+            "SkyShowtime",
+            "Viaplay",
+            "Nebula",
+            "DAZN",
+            "F1 TV",
+            "MLB",
+            "NBA",
+            "Jellyfin",
+            "Emby",
+            "Kodi",
+            "VLC",
+            "Stremio",
+            "Pandora",
+            "Steam Link",
+            "Custom"
+          ]
+        },
+        {
+          "key": "link",
+          "type": "string",
+          "title": "Deep link or app ID",
+          "required": true,
+          "visibleWhen": {
+            "key": "app",
+            "equals": "Custom"
+          }
+        },
+        {
+          "key": "label",
+          "type": "string",
+          "title": "Label"
+        },
+        {
+          "key": "icon",
+          "type": "icon",
+          "title": "Icon"
+        },
+        {
+          "key": "tv",
+          "type": "entity",
+          "title": "Only on this TV",
+          "domains": [
+            "remote"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "viewTv",
+      "type": "entity",
+      "title": "TV",
+      "default": "",
+      "domains": [
+        "remote"
+      ],
+      "group": "Full-screen remote",
+      "description": "The TV the full-screen remote and the plugin's actions control. Left empty, they use the TV of a TV Remote card."
+    },
+    {
+      "key": "viewVolume",
+      "type": "entity",
+      "title": "Volume device",
+      "default": "",
+      "domains": [
+        "media_player"
+      ],
+      "group": "Full-screen remote",
+      "description": "A soundbar or receiver whose volume the full-screen remote changes instead of the TV's."
+    },
+    {
+      "key": "viewNav",
+      "type": "select",
+      "title": "Navigation",
+      "default": "D-pad",
+      "options": [
+        "D-pad",
+        "Touchpad",
+        "None"
+      ],
+      "group": "Full-screen remote"
+    },
+    {
+      "key": "viewNavKeys",
+      "type": "boolean",
+      "title": "Show Back, Home and Menu",
+      "default": true,
+      "group": "Full-screen remote"
+    },
+    {
+      "key": "viewVolumeKeys",
+      "type": "boolean",
+      "title": "Show volume",
+      "default": true,
+      "group": "Full-screen remote"
+    },
+    {
+      "key": "viewMedia",
+      "type": "boolean",
+      "title": "Show media keys",
+      "default": true,
+      "group": "Full-screen remote"
+    },
+    {
+      "key": "viewApps",
+      "type": "boolean",
+      "title": "Show apps",
+      "default": true,
+      "group": "Full-screen remote"
+    },
+    {
+      "key": "viewTextKeys",
+      "type": "boolean",
+      "title": "Show search, voice, keyboard, delete, enter",
+      "default": true,
+      "group": "Full-screen remote"
+    },
+    {
+      "key": "viewTvKeys",
+      "type": "boolean",
+      "title": "Show settings, info, captions, record, stop",
+      "default": true,
+      "group": "Full-screen remote"
+    },
+    {
+      "key": "viewChannels",
+      "type": "boolean",
+      "title": "Show channels, guide and live TV",
+      "default": true,
+      "group": "Full-screen remote"
+    },
+    {
+      "key": "viewNumpad",
+      "type": "boolean",
+      "title": "Show numpad",
+      "default": true,
+      "group": "Full-screen remote"
+    },
+    {
+      "key": "viewColors",
+      "type": "boolean",
+      "title": "Show color keys",
+      "default": false,
+      "group": "Full-screen remote"
+    },
+    {
+      "key": "holdMs",
+      "type": "number",
+      "title": "Hold delay",
+      "default": 400,
+      "min": 200,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "group": "Navigation pad",
+      "description": "How long a press is held before it repeats or counts as a long press."
+    },
+    {
+      "key": "repeatMs",
+      "type": "number",
+      "title": "Repeat interval",
+      "default": 140,
+      "min": 80,
+      "max": 400,
+      "step": 20,
+      "unit": "ms",
+      "group": "Navigation pad",
+      "description": "Time between repeated keys while a direction is held."
+    },
+    {
+      "key": "sensitivity",
+      "type": "select",
+      "title": "Touchpad sensitivity",
+      "default": "Medium",
+      "options": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "group": "Navigation pad",
+      "description": "How far a finger travels on the touchpad for each step."
+    }
+  ],
+  "commands": [
+    {
+      "id": "power",
+      "title": "Power"
+    },
+    {
+      "id": "home",
+      "title": "Home"
+    },
+    {
+      "id": "back",
+      "title": "Back"
+    },
+    {
+      "id": "playPause",
+      "title": "Play or pause"
+    },
+    {
+      "id": "mute",
+      "title": "Mute"
+    },
+    {
+      "id": "volumeUp",
+      "title": "Volume up"
+    },
+    {
+      "id": "volumeDown",
+      "title": "Volume down"
+    },
+    {
+      "id": "key",
+      "title": "Send a key (used by the card)"
+    },
+    {
+      "id": "text",
+      "title": "Send text (used by the card)"
+    }
+  ],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "remote",
+        "name": "TV Remote",
+        "icon": "mdi:remote-tv",
+        "group": "controls",
+        "description": "A remote for Android TV and Google TV: D-pad or touchpad, volume, media keys, apps and more.",
+        "template": "cards/remote.json",
+        "size": {
+          "columns": 6,
+          "rows": "auto"
+        },
+        "popup": {
+          "template": "cards/remote-more.json",
+          "name": "More keys",
+          "icon": "mdi:dialpad"
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "TV",
+            "domains": [
+              "remote"
+            ]
+          },
+          {
+            "key": "media_player",
+            "type": "entity",
+            "name": "Media player (volume slider)",
+            "domains": [
+              "media_player"
+            ]
+          },
+          {
+            "key": "volume_entity",
+            "type": "entity",
+            "name": "Volume device (soundbar or receiver)",
+            "domains": [
+              "media_player"
+            ]
+          },
+          {
+            "key": "power_entity",
+            "type": "entity",
+            "name": "Power device (instead of the power key)",
+            "domains": [
+              "switch",
+              "media_player",
+              "remote",
+              "input_boolean",
+              "light",
+              "script"
+            ]
+          },
+          {
+            "key": "nav",
+            "type": "select",
+            "name": "Navigation",
+            "default": "dpad",
+            "options": [
+              {
+                "value": "dpad",
+                "label": "D-pad"
+              },
+              {
+                "value": "touchpad",
+                "label": "Touchpad"
+              },
+              {
+                "value": "none",
+                "label": "None"
+              }
+            ]
+          },
+          {
+            "key": "hold",
+            "type": "select",
+            "name": "Hold a direction",
+            "default": "repeat",
+            "options": [
+              {
+                "value": "repeat",
+                "label": "Repeat"
+              },
+              {
+                "value": "long",
+                "label": "Long press"
+              }
+            ]
+          },
+          {
+            "key": "double_tap",
+            "type": "select",
+            "name": "Touchpad double tap",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "Nothing"
+              },
+              {
+                "value": "back",
+                "label": "Back"
+              },
+              {
+                "value": "play_pause",
+                "label": "Play/pause"
+              }
+            ]
+          },
+          {
+            "key": "pad_size",
+            "type": "number",
+            "name": "Navigation pad height",
+            "min": 120,
+            "max": 480,
+            "step": 20,
+            "default": 220
+          },
+          {
+            "key": "button_size",
+            "type": "number",
+            "name": "Button size",
+            "min": 32,
+            "max": 96,
+            "step": 4,
+            "default": 44
+          },
+          {
+            "key": "accent",
+            "type": "color",
+            "name": "Accent"
+          },
+          {
+            "key": "show_header",
+            "type": "switch",
+            "name": "Header: power, keyboard and More keys",
+            "default": true
+          },
+          {
+            "key": "nav_keys",
+            "type": "select",
+            "name": "Back, Home and Menu",
+            "default": "card",
+            "options": [
+              {
+                "value": "card",
+                "label": "On the card"
+              },
+              {
+                "value": "more",
+                "label": "In More keys"
+              },
+              {
+                "value": "hidden",
+                "label": "Hidden"
+              }
+            ]
+          },
+          {
+            "key": "volume",
+            "type": "select",
+            "name": "Volume",
+            "default": "card",
+            "options": [
+              {
+                "value": "card",
+                "label": "On the card"
+              },
+              {
+                "value": "more",
+                "label": "In More keys"
+              },
+              {
+                "value": "hidden",
+                "label": "Hidden"
+              }
+            ]
+          },
+          {
+            "key": "media",
+            "type": "select",
+            "name": "Media keys",
+            "default": "card",
+            "options": [
+              {
+                "value": "card",
+                "label": "On the card"
+              },
+              {
+                "value": "more",
+                "label": "In More keys"
+              },
+              {
+                "value": "hidden",
+                "label": "Hidden"
+              }
+            ]
+          },
+          {
+            "key": "apps_place",
+            "type": "select",
+            "name": "Apps",
+            "default": "card",
+            "options": [
+              {
+                "value": "card",
+                "label": "On the card"
+              },
+              {
+                "value": "more",
+                "label": "In More keys"
+              },
+              {
+                "value": "hidden",
+                "label": "Hidden"
+              }
+            ]
+          },
+          {
+            "key": "buttons",
+            "type": "list",
+            "name": "Custom buttons",
+            "addTitle": "Add button",
+            "maxItems": 12,
+            "row": {
+              "title": "label",
+              "subtitle": [
+                "key",
+                "target"
+              ],
+              "icon": "icon"
+            },
+            "fields": [
+              {
+                "key": "label",
+                "type": "string",
+                "title": "Label",
+                "required": true
+              },
+              {
+                "key": "icon",
+                "type": "icon",
+                "title": "Icon"
+              },
+              {
+                "key": "kind",
+                "type": "select",
+                "title": "Does",
+                "options": [
+                  "Send a key",
+                  "Run an entity"
+                ]
+              },
+              {
+                "key": "key",
+                "type": "string",
+                "title": "Key, by the name the TV knows it by",
+                "required": true,
+                "visibleWhen": {
+                  "key": "kind",
+                  "equals": "Send a key"
+                }
+              },
+              {
+                "key": "target",
+                "type": "entity",
+                "title": "Entity",
+                "required": true,
+                "domains": [
+                  "script",
+                  "scene",
+                  "switch",
+                  "input_boolean",
+                  "light",
+                  "button",
+                  "input_button",
+                  "automation"
+                ],
+                "visibleWhen": {
+                  "key": "kind",
+                  "equals": "Run an entity"
+                }
+              },
+              {
+                "key": "place",
+                "type": "select",
+                "title": "Shows",
+                "options": [
+                  "On the card",
+                  "In More keys"
+                ]
+              }
+            ]
+          },
+          {
+            "key": "text_keys",
+            "type": "select",
+            "name": "Search, voice, keyboard, delete, enter",
+            "default": "more",
+            "options": [
+              {
+                "value": "card",
+                "label": "On the card"
+              },
+              {
+                "value": "more",
+                "label": "In More keys"
+              },
+              {
+                "value": "hidden",
+                "label": "Hidden"
+              }
+            ]
+          },
+          {
+            "key": "tv_keys",
+            "type": "select",
+            "name": "Settings, info, captions, record, stop",
+            "default": "more",
+            "options": [
+              {
+                "value": "card",
+                "label": "On the card"
+              },
+              {
+                "value": "more",
+                "label": "In More keys"
+              },
+              {
+                "value": "hidden",
+                "label": "Hidden"
+              }
+            ]
+          },
+          {
+            "key": "channels",
+            "type": "select",
+            "name": "Channels, guide and live TV",
+            "default": "more",
+            "options": [
+              {
+                "value": "card",
+                "label": "On the card"
+              },
+              {
+                "value": "more",
+                "label": "In More keys"
+              },
+              {
+                "value": "hidden",
+                "label": "Hidden"
+              }
+            ]
+          },
+          {
+            "key": "numpad",
+            "type": "select",
+            "name": "Numpad",
+            "default": "more",
+            "options": [
+              {
+                "value": "card",
+                "label": "On the card"
+              },
+              {
+                "value": "more",
+                "label": "In More keys"
+              },
+              {
+                "value": "hidden",
+                "label": "Hidden"
+              }
+            ]
+          },
+          {
+            "key": "colors",
+            "type": "select",
+            "name": "Color keys",
+            "default": "hidden",
+            "options": [
+              {
+                "value": "card",
+                "label": "On the card"
+              },
+              {
+                "value": "more",
+                "label": "In More keys"
+              },
+              {
+                "value": "hidden",
+                "label": "Hidden"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "templates": [
+      {
+        "key": "tv-room",
+        "name": "TV Room",
+        "description": "A TV remote with the lights and scenes you reach for while watching.",
+        "template": "templates/tv-room.json",
+        "preview": "templates/tv-room.png"
+      }
+    ]
+  },
+  "icon": "icon.png",
+  "views": [
+    {
+      "key": "remote",
+      "title": "TV Remote",
+      "icon": "mdi:remote-tv",
+      "layout": "standard",
+      "quickControls": true,
+      "template": "views/remote.json",
+      "actions": [
+        {
+          "id": "keyboard",
+          "label": "Keyboard",
+          "icon": "mdi:keyboard-outline"
+        },
+        {
+          "id": "power",
+          "label": "Power",
+          "icon": "mdi:power"
+        }
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "id": "checkTvs",
+      "title": "Check TVs",
+      "label": "Check",
+      "group": "TVs",
+      "description": "Lists every TV the cards and these settings name, with the integration Home Assistant reports for it."
+    }
+  ]
+}

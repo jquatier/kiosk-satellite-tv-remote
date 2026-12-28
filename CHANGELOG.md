@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.0
+
+First release.
+
+- **TV Remote** card for native dashboards: D-pad or swipe touchpad with hold to repeat, Back, Home and Menu, volume, media keys, app launchers, a keyboard, search, the numpad, channels and the color keys.
+- Every section goes on the card, into a **More keys** popup or away. Navigation can be turned off, and buttons come in any size.
+- Your own buttons for any key, script, scene or switch.
+- A full-screen remote for Compass, Quick Controls, gestures and links, with a switch for each row of buttons. A link can name the TV it opens for.
+- A **TV Room** dashboard template.
+- Actions for gestures, the drawer and Home Assistant buttons: Power, Home, Back, Play or pause, Mute, Volume up and Volume down.
+- **Check TVs** in the plugin's settings, which lists each TV with the integration Home Assistant reports for it.
+- Works with Android TV and Google TV through Home Assistant's Android TV Remote integration.
