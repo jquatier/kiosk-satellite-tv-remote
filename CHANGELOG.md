@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- A newer screenshot of the card on a ThinkSmart View in the README. The plugin itself is unchanged.
+
 ## 0.3.0
 
 - **Side by side** now has the navigation pad alone on the left. Power, the keyboard, More keys and every button are on the right.
