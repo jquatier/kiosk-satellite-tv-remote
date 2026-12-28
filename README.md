@@ -46,7 +46,7 @@ Fire TV is not supported by the integration.
 
 ## Installation
 
-Use the button below to open TV Remote in your Kiosk Satellite and install it.
+TV Remote is listed in [Community Plugins](https://kiosksatellite.com/plugins/). Use the button below to open it in your Kiosk Satellite and install it.
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=jquatier/kiosk-satellite-tv-remote)
 
