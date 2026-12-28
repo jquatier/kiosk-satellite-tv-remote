@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "tv-remote",
   "name": "TV Remote",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.29",
   "entryClass": "io.github.jquatier.tvremote.TvRemotePlugin",

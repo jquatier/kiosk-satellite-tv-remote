@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- A screenshot of the card in the README. The plugin itself is unchanged.
+
 ## 0.1.0
 
 First release.
