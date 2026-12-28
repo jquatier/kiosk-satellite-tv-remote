@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- The card has a **Layout** setting. **Side by side** puts the navigation pad beside the buttons, so the card fits a landscape screen such as an Echo Show without scrolling. **Stacked**, the layout until now, stays the default.
+
 ## 0.1.1
 
 - A screenshot of the card in the README. The plugin itself is unchanged.

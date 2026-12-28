@@ -70,6 +70,7 @@ Or make a whole dashboard: **Start from template** offers **TV Room**, with the 
 | Media player | The TV's `media_player` entity. Adds the volume slider |
 | Volume device | A soundbar or receiver. The volume keys and the slider then control it instead of the TV |
 | Power device | An entity to toggle instead of sending the power key, for a TV that does not wake over the network |
+| Layout | **Stacked** puts the pad above the buttons, for a portrait screen or a narrow card. **Side by side** puts the pad, Back, Home and Menu and the volume on the left and everything else on the right, for a landscape screen such as an Echo Show. Give a side-by-side card the full width under **Size** |
 | Navigation | **D-pad**, **Touchpad** or **None**, which leaves the pad out |
 | Hold a direction | **Repeat** sends the key again and again while held. **Long press** sends one long press |
 | Touchpad double tap | Nothing, Back or Play/pause. With a double tap set, a single tap waits a moment to see whether a second follows |

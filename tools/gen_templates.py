@@ -320,10 +320,12 @@ class Remote:
             tile(custom_icon, '=item.label', call(run, '=item.target'), visible="=item.kind == 'Run an entity'"),
         ]}, 'true', MAX_BUTTONS)
 
-    def movable(self, place):
-        """Every section at this place, with the custom buttons after the apps."""
+    def movable(self, place, names=None):
+        """The sections at this place, every one or the named ones, with the custom buttons after the apps."""
         blocks = []
         for name, section in self.sections(place).items():
+            if names is not None and name not in names:
+                continue
             blocks += section
             if name == 'apps_place' and not self.view:
                 blocks += self.custom_buttons(place)
@@ -372,12 +374,26 @@ class Remote:
         ], '=config.show_header ?? true')
         pad = self.pad('=config.pad_size ?? 220', "=config.nav ?? 'dpad'", "=config.hold ?? 'repeat'", "=config.double_tap ?? 'none'",
                        "(config.nav ?? 'dpad') != 'none'")
+        # Side by side, for a landscape screen: the pad with the keys of VIEW_LEFT beside everything else. The left
+        # side is drawn twice and shown once, the right side once: alone in its row it takes the whole width.
+        side = "(config.layout ?? 'stacked') == 'side'"
+        on_card = lambda names: ' || '.join(f"(config.{name} ?? '{SECTIONS[name][1]}') == 'card'" for name in names)
+        has_left = f"(config.nav ?? 'dpad') != 'none' || {on_card(VIEW_LEFT)}"
+        has_right = f"{on_card(VIEW_RIGHT)} || any(user_buttons, b => (b.place ?? '{BUTTON_PLACES['card']}') == '{BUTTON_PLACES['card']}')"
+        left = lambda: [pad, *self.movable('card', VIEW_LEFT)]
+        group = lambda children, visible: {'type': 'column', 'gap': GAP, 'align': 'stretch', 'visible': visible, 'children': children}
         return {
             'type': 'box', 'padding': '=size.inset', 'let': self.let(),
             # Keep a touch between two buttons from opening the popup.
             'tap': {'action': 'none'}, 'hold': {'action': 'none'},
             'child': {'type': 'column', 'gap': GAP, 'align': 'stretch', 'children': [
-                *self.hints("Pick a TV in this card's settings."), header, pad, *self.movable('card')]},
+                *self.hints("Pick a TV in this card's settings."), header,
+                group(left(), f'=!({side}) && ({has_left})'),
+                {'type': 'row', 'gap': GAP * 2, 'align': 'start', 'visible': f'=({side} && ({has_left})) || {has_right}', 'children': [
+                    {**group(left(), f'={side} && ({has_left})'), 'flex': 1},
+                    {**group(self.movable('card', VIEW_RIGHT), '=' + has_right), 'flex': 1},
+                ]},
+            ]},
         }
 
     def popup(self):
@@ -481,6 +497,8 @@ def card_settings():
         {'key': 'volume_entity', 'type': 'entity', 'name': 'Volume device (soundbar or receiver)', 'domains': ['media_player']},
         {'key': 'power_entity', 'type': 'entity', 'name': 'Power device (instead of the power key)',
          'domains': ['switch', 'media_player', 'remote', 'input_boolean', 'light', 'script']},
+        {'key': 'layout', 'type': 'select', 'name': 'Layout', 'default': 'stacked',
+         'options': [choice('stacked', 'Stacked (portrait)'), choice('side', 'Side by side (landscape)')]},
         {'key': 'nav', 'type': 'select', 'name': 'Navigation', 'default': 'dpad',
          'options': [choice('dpad', 'D-pad'), choice('touchpad', 'Touchpad'), choice('none', 'None')]},
         {'key': 'hold', 'type': 'select', 'name': 'Hold a direction', 'default': 'repeat',

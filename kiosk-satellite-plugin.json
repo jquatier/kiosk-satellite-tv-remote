@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "tv-remote",
   "name": "TV Remote",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.29",
   "entryClass": "io.github.jquatier.tvremote.TvRemotePlugin",
@@ -346,6 +346,22 @@
               "input_boolean",
               "light",
               "script"
+            ]
+          },
+          {
+            "key": "layout",
+            "type": "select",
+            "name": "Layout",
+            "default": "stacked",
+            "options": [
+              {
+                "value": "stacked",
+                "label": "Stacked (portrait)"
+              },
+              {
+                "value": "side",
+                "label": "Side by side (landscape)"
+              }
             ]
           },
           {
