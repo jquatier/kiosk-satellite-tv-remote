@@ -22,6 +22,12 @@ There is one card for every TV. The plugin asks Home Assistant which integration
 - A **TV Room** dashboard to start from
 - Actions such as Play or pause and Home for gestures, the drawer and Home Assistant buttons
 
+<p align="center">
+  <img src="docs/card-thinksmart-view.jpg" alt="The TV Remote card filling a portrait dashboard: power, keyboard and More keys at the top, the navigation pad, then Back, Home and Menu, volume and media keys" width="360">
+</p>
+
+<p align="center"><em>The card on a Lenovo ThinkSmart View in portrait, with larger buttons, controlling a Google TV.</em></p>
+
 The card follows the dashboard's skin. Every section can go on the card, into the popup or away, and the buttons come in any size.
 
 ## Requirements
