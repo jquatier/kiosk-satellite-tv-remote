@@ -366,32 +366,35 @@ class Remote:
         # The More keys button shows only while the popup has something in it.
         in_more = ' || '.join(f"(config.{section} ?? '{SECTIONS[section][1]}') == 'more'" for section in SECTIONS)
         in_more += f" || any(user_buttons, b => b.place == '{BUTTON_PLACES['more']}')"
-        header = row([
+        header = lambda visible: row([
             button(icon('mdi:power', '=tv_on ? acc : skin.muted'), self.power(), width='=bh'),
             {'type': 'spacer', 'flex': 1},
             button(icon('mdi:keyboard-outline'), self.keyboard(), width='=bh', visible='=p.text == true'),
             button(icon('mdi:dots-horizontal'), {'action': 'popup'}, width='=bh', visible='=' + in_more),
-        ], '=config.show_header ?? true')
+        ], visible)
         pad = self.pad('=config.pad_size ?? 220', "=config.nav ?? 'dpad'", "=config.hold ?? 'repeat'", "=config.double_tap ?? 'none'",
                        "(config.nav ?? 'dpad') != 'none'")
-        # Side by side, for a landscape screen: the pad with the keys of VIEW_LEFT beside everything else. The left
-        # side is drawn twice and shown once, the right side once: alone in its row it takes the whole width.
+        # Side by side, for a landscape screen: the pad alone on the left, and the header with every button on the
+        # right. The pad and the header are drawn twice and shown once, the buttons once: alone in their row they
+        # take the whole width.
         side = "(config.layout ?? 'stacked') == 'side'"
-        on_card = lambda names: ' || '.join(f"(config.{name} ?? '{SECTIONS[name][1]}') == 'card'" for name in names)
-        has_left = f"(config.nav ?? 'dpad') != 'none' || {on_card(VIEW_LEFT)}"
-        has_right = f"{on_card(VIEW_RIGHT)} || any(user_buttons, b => (b.place ?? '{BUTTON_PLACES['card']}') == '{BUTTON_PLACES['card']}')"
-        left = lambda: [pad, *self.movable('card', VIEW_LEFT)]
-        group = lambda children, visible: {'type': 'column', 'gap': GAP, 'align': 'stretch', 'visible': visible, 'children': children}
+        has_header = '(config.show_header ?? true)'
+        has_pad = "(config.nav ?? 'dpad') != 'none' && (tv == null || p != null)"
+        has_buttons = ' || '.join(f"(config.{name} ?? '{SECTIONS[name][1]}') == 'card'" for name in SECTIONS)
+        has_buttons += f" || any(user_buttons, b => (b.place ?? '{BUTTON_PLACES['card']}') == '{BUTTON_PLACES['card']}')"
+        has_right = f'({side} && {has_header}) || {has_buttons}'
+        group = lambda children, visible, **more: {'type': 'column', 'gap': GAP, 'align': 'stretch', 'visible': visible, 'children': children, **more}
         return {
             'type': 'box', 'padding': '=size.inset', 'let': self.let(),
             # Keep a touch between two buttons from opening the popup.
             'tap': {'action': 'none'}, 'hold': {'action': 'none'},
             'child': {'type': 'column', 'gap': GAP, 'align': 'stretch', 'children': [
-                *self.hints("Pick a TV in this card's settings."), header,
-                group(left(), f'=!({side}) && ({has_left})'),
-                {'type': 'row', 'gap': GAP * 2, 'align': 'start', 'visible': f'=({side} && ({has_left})) || {has_right}', 'children': [
-                    {**group(left(), f'={side} && ({has_left})'), 'flex': 1},
-                    {**group(self.movable('card', VIEW_RIGHT), '=' + has_right), 'flex': 1},
+                *self.hints("Pick a TV in this card's settings."),
+                header(f'=!({side}) && {has_header}'),
+                group([pad], f'=!({side}) && {has_pad}'),
+                {'type': 'row', 'gap': GAP * 2, 'align': 'start', 'visible': f'=({side} && {has_pad}) || {has_right}', 'children': [
+                    group([pad], f'={side} && {has_pad}', flex=1),
+                    group([header(f'={side} && {has_header}'), *self.movable('card')], '=' + has_right, flex=1),
                 ]},
             ]},
         }

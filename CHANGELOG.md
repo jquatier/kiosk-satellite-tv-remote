@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- **Side by side** now has the navigation pad alone on the left. Power, the keyboard, More keys and every button are on the right.
+- A screenshot of the Side by side layout on an Echo Show 5 in the README.
+
 ## 0.2.0
 
 - The card has a **Layout** setting. **Side by side** puts the navigation pad beside the buttons, so the card fits a landscape screen such as an Echo Show without scrolling. **Stacked**, the layout until now, stays the default.

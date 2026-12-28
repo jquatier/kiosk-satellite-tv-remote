@@ -28,6 +28,12 @@ There is one card for every TV. The plugin asks Home Assistant which integration
 
 <p align="center"><em>The card on a Lenovo ThinkSmart View in portrait, with larger buttons, controlling a Google TV.</em></p>
 
+<p align="center">
+  <img src="docs/card-echo-show-5.jpg" alt="The TV Remote card on a landscape dashboard: the navigation pad on the left, and power, keyboard, More keys, Back, Home and Menu, volume, media keys and app launchers on the right" width="640">
+</p>
+
+<p align="center"><em>The card on an Echo Show 5, with the Side by side layout.</em></p>
+
 The card follows the dashboard's skin. Every section can go on the card, into the popup or away, and the buttons come in any size.
 
 ## Requirements
@@ -70,7 +76,7 @@ Or make a whole dashboard: **Start from template** offers **TV Room**, with the 
 | Media player | The TV's `media_player` entity. Adds the volume slider |
 | Volume device | A soundbar or receiver. The volume keys and the slider then control it instead of the TV |
 | Power device | An entity to toggle instead of sending the power key, for a TV that does not wake over the network |
-| Layout | **Stacked** puts the pad above the buttons, for a portrait screen or a narrow card. **Side by side** puts the pad, Back, Home and Menu and the volume on the left and everything else on the right, for a landscape screen such as an Echo Show. Give a side-by-side card the full width under **Size** |
+| Layout | **Stacked** puts the pad above the buttons, for a portrait screen or a narrow card. **Side by side** puts the pad on the left and the header with every button on the right, for a landscape screen such as an Echo Show. Give a side-by-side card the full width under **Size**, and raise **Navigation pad height** until the pad is as tall as the buttons beside it |
 | Navigation | **D-pad**, **Touchpad** or **None**, which leaves the pad out |
 | Hold a direction | **Repeat** sends the key again and again while held. **Long press** sends one long press |
 | Touchpad double tap | Nothing, Back or Play/pause. With a double tap set, a single tap waits a moment to see whether a second follows |

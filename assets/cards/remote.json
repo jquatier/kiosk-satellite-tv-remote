@@ -47,7 +47,7 @@
    {
     "type": "row",
     "gap": 8,
-    "visible": "=config.show_header ?? true",
+    "visible": "=!((config.layout ?? 'stacked') == 'side') && (config.show_header ?? true)",
     "children": [
      {
       "type": "box",
@@ -123,7 +123,7 @@
     "type": "column",
     "gap": 8,
     "align": "stretch",
-    "visible": "=!((config.layout ?? 'stacked') == 'side') && ((config.nav ?? 'dpad') != 'none' || (config.nav_keys ?? 'card') == 'card' || (config.volume ?? 'card') == 'card')",
+    "visible": "=!((config.layout ?? 'stacked') == 'side') && (config.nav ?? 'dpad') != 'none' && (tv == null || p != null)",
     "children": [
      {
       "type": "texture",
@@ -143,277 +143,6 @@
        "muted": "=skin.muted",
        "accent": "=acc"
       }
-     },
-     {
-      "type": "row",
-      "gap": 8,
-      "visible": "=(config.nav_keys ?? 'card') == 'card' && (k.back != null || k.home != null || k.menu != null)",
-      "children": [
-       {
-        "type": "box",
-        "height": "=bh",
-        "radius": 12,
-        "fill": "skin.box",
-        "align": "center",
-        "child": {
-         "type": "icon",
-         "icon": "mdi:arrow-left",
-         "size": "=bh * 0.5",
-         "color": "skin.text"
-        },
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "=k.back.service",
-         "target": {
-          "entity_id": "=e"
-         },
-         "data": "=k.back.data"
-        },
-        "flex": 1,
-        "visible": "=k.back != null"
-       },
-       {
-        "type": "box",
-        "height": "=bh",
-        "radius": 12,
-        "fill": "skin.box",
-        "align": "center",
-        "child": {
-         "type": "icon",
-         "icon": "mdi:home",
-         "size": "=bh * 0.5",
-         "color": "skin.text"
-        },
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "=k.home.service",
-         "target": {
-          "entity_id": "=e"
-         },
-         "data": "=k.home.data"
-        },
-        "flex": 1,
-        "hold": {
-         "action": "perform-action",
-         "perform_action": "=p.long.home.service",
-         "target": {
-          "entity_id": "=e"
-         },
-         "data": "=p.long.home.data"
-        },
-        "visible": "=k.home != null"
-       },
-       {
-        "type": "box",
-        "height": "=bh",
-        "radius": 12,
-        "fill": "skin.box",
-        "align": "center",
-        "child": {
-         "type": "icon",
-         "icon": "mdi:menu",
-         "size": "=bh * 0.5",
-         "color": "skin.text"
-        },
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "=k.menu.service",
-         "target": {
-          "entity_id": "=e"
-         },
-         "data": "=k.menu.data"
-        },
-        "flex": 1,
-        "visible": "=k.menu != null"
-       }
-      ]
-     },
-     {
-      "type": "row",
-      "gap": 8,
-      "visible": "=(config.volume ?? 'card') == 'card' && !ext && (k.volume_down != null || k.mute != null || k.volume_up != null)",
-      "children": [
-       {
-        "type": "box",
-        "height": "=bh",
-        "radius": 12,
-        "fill": "skin.box",
-        "align": "center",
-        "child": {
-         "type": "icon",
-         "icon": "mdi:volume-minus",
-         "size": "=bh * 0.5",
-         "color": "skin.text"
-        },
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "=k.volume_down.service",
-         "target": {
-          "entity_id": "=e"
-         },
-         "data": "=k.volume_down.data"
-        },
-        "flex": 1,
-        "hold": {
-         "action": "perform-action",
-         "perform_action": "=p.burst.volume_down.service",
-         "target": {
-          "entity_id": "=e"
-         },
-         "data": "=p.burst.volume_down.data"
-        },
-        "visible": "=k.volume_down != null"
-       },
-       {
-        "type": "box",
-        "height": "=bh",
-        "radius": 12,
-        "fill": "skin.box",
-        "align": "center",
-        "child": {
-         "type": "icon",
-         "icon": "mdi:volume-mute",
-         "size": "=bh * 0.5",
-         "color": "=attr(vp, 'is_volume_muted') == true ? acc : skin.text"
-        },
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "=k.mute.service",
-         "target": {
-          "entity_id": "=e"
-         },
-         "data": "=k.mute.data"
-        },
-        "flex": 1,
-        "visible": "=k.mute != null"
-       },
-       {
-        "type": "box",
-        "height": "=bh",
-        "radius": 12,
-        "fill": "skin.box",
-        "align": "center",
-        "child": {
-         "type": "icon",
-         "icon": "mdi:volume-plus",
-         "size": "=bh * 0.5",
-         "color": "skin.text"
-        },
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "=k.volume_up.service",
-         "target": {
-          "entity_id": "=e"
-         },
-         "data": "=k.volume_up.data"
-        },
-        "flex": 1,
-        "hold": {
-         "action": "perform-action",
-         "perform_action": "=p.burst.volume_up.service",
-         "target": {
-          "entity_id": "=e"
-         },
-         "data": "=p.burst.volume_up.data"
-        },
-        "visible": "=k.volume_up != null"
-       }
-      ]
-     },
-     {
-      "type": "row",
-      "gap": 8,
-      "visible": "=(config.volume ?? 'card') == 'card' && ext",
-      "children": [
-       {
-        "type": "box",
-        "height": "=bh",
-        "radius": 12,
-        "fill": "skin.box",
-        "align": "center",
-        "child": {
-         "type": "icon",
-         "icon": "mdi:volume-minus",
-         "size": "=bh * 0.5",
-         "color": "skin.text"
-        },
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "media_player.volume_down",
-         "target": {
-          "entity_id": "=ve"
-         }
-        },
-        "flex": 1
-       },
-       {
-        "type": "box",
-        "height": "=bh",
-        "radius": 12,
-        "fill": "skin.box",
-        "align": "center",
-        "child": {
-         "type": "icon",
-         "icon": "mdi:volume-mute",
-         "size": "=bh * 0.5",
-         "color": "=attr(vp, 'is_volume_muted') == true ? acc : skin.text"
-        },
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "media_player.volume_mute",
-         "target": {
-          "entity_id": "=ve"
-         },
-         "data": {
-          "is_volume_muted": "=!(attr(ve, 'is_volume_muted') == true)"
-         }
-        },
-        "flex": 1
-       },
-       {
-        "type": "box",
-        "height": "=bh",
-        "radius": 12,
-        "fill": "skin.box",
-        "align": "center",
-        "child": {
-         "type": "icon",
-         "icon": "mdi:volume-plus",
-         "size": "=bh * 0.5",
-         "color": "skin.text"
-        },
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "media_player.volume_up",
-         "target": {
-          "entity_id": "=ve"
-         }
-        },
-        "flex": 1
-       }
-      ]
-     },
-     {
-      "type": "slider",
-      "min": 0,
-      "max": 1,
-      "step": 0.02,
-      "height": "=bh * 0.64",
-      "radius": 12,
-      "value": "=attr(vp, 'volume_level') ?? 0",
-      "color": "=acc",
-      "track": "skin.box",
-      "visible": "=(config.volume ?? 'card') == 'card' && len(vp) > 0 && attr(vp, 'volume_level') != null",
-      "on_change": {
-       "action": "perform-action",
-       "perform_action": "media_player.volume_set",
-       "target": {
-        "entity_id": "=vp"
-       },
-       "data": {
-        "volume_level": "=value"
-       }
-      }
      }
     ]
    },
@@ -421,13 +150,13 @@
     "type": "row",
     "gap": 16,
     "align": "start",
-    "visible": "=((config.layout ?? 'stacked') == 'side' && ((config.nav ?? 'dpad') != 'none' || (config.nav_keys ?? 'card') == 'card' || (config.volume ?? 'card') == 'card')) || (config.media ?? 'card') == 'card' || (config.apps_place ?? 'card') == 'card' || (config.text_keys ?? 'more') == 'card' || (config.tv_keys ?? 'more') == 'card' || (config.channels ?? 'more') == 'card' || (config.numpad ?? 'more') == 'card' || (config.colors ?? 'hidden') == 'card' || any(user_buttons, b => (b.place ?? 'On the card') == 'On the card')",
+    "visible": "=((config.layout ?? 'stacked') == 'side' && (config.nav ?? 'dpad') != 'none' && (tv == null || p != null)) || ((config.layout ?? 'stacked') == 'side' && (config.show_header ?? true)) || (config.nav_keys ?? 'card') == 'card' || (config.volume ?? 'card') == 'card' || (config.media ?? 'card') == 'card' || (config.apps_place ?? 'card') == 'card' || (config.text_keys ?? 'more') == 'card' || (config.tv_keys ?? 'more') == 'card' || (config.channels ?? 'more') == 'card' || (config.numpad ?? 'more') == 'card' || (config.colors ?? 'hidden') == 'card' || any(user_buttons, b => (b.place ?? 'On the card') == 'On the card')",
     "children": [
      {
       "type": "column",
       "gap": 8,
       "align": "stretch",
-      "visible": "=(config.layout ?? 'stacked') == 'side' && ((config.nav ?? 'dpad') != 'none' || (config.nav_keys ?? 'card') == 'card' || (config.volume ?? 'card') == 'card')",
+      "visible": "=(config.layout ?? 'stacked') == 'side' && (config.nav ?? 'dpad') != 'none' && (tv == null || p != null)",
       "children": [
        {
         "type": "texture",
@@ -447,6 +176,90 @@
          "muted": "=skin.muted",
          "accent": "=acc"
         }
+       }
+      ],
+      "flex": 1
+     },
+     {
+      "type": "column",
+      "gap": 8,
+      "align": "stretch",
+      "visible": "=((config.layout ?? 'stacked') == 'side' && (config.show_header ?? true)) || (config.nav_keys ?? 'card') == 'card' || (config.volume ?? 'card') == 'card' || (config.media ?? 'card') == 'card' || (config.apps_place ?? 'card') == 'card' || (config.text_keys ?? 'more') == 'card' || (config.tv_keys ?? 'more') == 'card' || (config.channels ?? 'more') == 'card' || (config.numpad ?? 'more') == 'card' || (config.colors ?? 'hidden') == 'card' || any(user_buttons, b => (b.place ?? 'On the card') == 'On the card')",
+      "children": [
+       {
+        "type": "row",
+        "gap": 8,
+        "visible": "=(config.layout ?? 'stacked') == 'side' && (config.show_header ?? true)",
+        "children": [
+         {
+          "type": "box",
+          "height": "=bh",
+          "radius": 12,
+          "fill": "skin.box",
+          "align": "center",
+          "child": {
+           "type": "icon",
+           "icon": "mdi:power",
+           "size": "=bh * 0.5",
+           "color": "=tv_on ? acc : skin.muted"
+          },
+          "tap": {
+           "action": "perform-action",
+           "perform_action": "=len(config.power_entity ?? '') > 0 ? 'homeassistant.toggle' : (p.power.service ?? 'homeassistant.toggle')",
+           "target": {
+            "entity_id": "=len(config.power_entity ?? '') > 0 ? config.power_entity : e"
+           }
+          },
+          "width": "=bh"
+         },
+         {
+          "type": "spacer",
+          "flex": 1
+         },
+         {
+          "type": "box",
+          "height": "=bh",
+          "radius": 12,
+          "fill": "skin.box",
+          "align": "center",
+          "child": {
+           "type": "icon",
+           "icon": "mdi:keyboard-outline",
+           "size": "=bh * 0.5",
+           "color": "skin.text"
+          },
+          "tap": {
+           "action": "navigate",
+           "navigation_path": "='ks://plugin/tv-remote/text' + '/' + encode(e) + '/' + encode(value)",
+           "input": {
+            "type": "text",
+            "title": "Send text to the TV",
+            "placeholder": "Type here",
+            "max_length": 250
+           }
+          },
+          "width": "=bh",
+          "visible": "=p.text == true"
+         },
+         {
+          "type": "box",
+          "height": "=bh",
+          "radius": 12,
+          "fill": "skin.box",
+          "align": "center",
+          "child": {
+           "type": "icon",
+           "icon": "mdi:dots-horizontal",
+           "size": "=bh * 0.5",
+           "color": "skin.text"
+          },
+          "tap": {
+           "action": "popup"
+          },
+          "width": "=bh",
+          "visible": "=(config.nav_keys ?? 'card') == 'more' || (config.volume ?? 'card') == 'more' || (config.media ?? 'card') == 'more' || (config.apps_place ?? 'card') == 'more' || (config.text_keys ?? 'more') == 'more' || (config.tv_keys ?? 'more') == 'more' || (config.channels ?? 'more') == 'more' || (config.numpad ?? 'more') == 'more' || (config.colors ?? 'hidden') == 'more' || any(user_buttons, b => b.place == 'In More keys')"
+         }
+        ]
        },
        {
         "type": "row",
@@ -718,16 +531,7 @@
           "volume_level": "=value"
          }
         }
-       }
-      ],
-      "flex": 1
-     },
-     {
-      "type": "column",
-      "gap": 8,
-      "align": "stretch",
-      "visible": "=(config.media ?? 'card') == 'card' || (config.apps_place ?? 'card') == 'card' || (config.text_keys ?? 'more') == 'card' || (config.tv_keys ?? 'more') == 'card' || (config.channels ?? 'more') == 'card' || (config.numpad ?? 'more') == 'card' || (config.colors ?? 'hidden') == 'card' || any(user_buttons, b => (b.place ?? 'On the card') == 'On the card')",
-      "children": [
+       },
        {
         "type": "row",
         "gap": 8,
