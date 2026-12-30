@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- The card has a **Navigation pad spacing** setting, which sets the pad apart from the buttons. It starts at 12, so a stacked card is 24 taller than before. Set it to 0 for the earlier look.
+
 ## 0.3.1
 
 - A newer screenshot of the card on a ThinkSmart View in the README. The plugin itself is unchanged.

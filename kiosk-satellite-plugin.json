@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "tv-remote",
   "name": "TV Remote",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.29",
   "entryClass": "io.github.jquatier.tvremote.TvRemotePlugin",
@@ -428,6 +428,15 @@
             "max": 480,
             "step": 20,
             "default": 220
+          },
+          {
+            "key": "pad_spacing",
+            "type": "number",
+            "name": "Navigation pad spacing",
+            "min": 0,
+            "max": 48,
+            "step": 4,
+            "default": 12
           },
           {
             "key": "button_size",

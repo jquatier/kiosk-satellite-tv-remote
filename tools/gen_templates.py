@@ -165,6 +165,8 @@ class Remote:
                 've': "=config.volume_entity ?? ''",
                 'acc': "=config.accent == null || config.accent == '' || config.accent == 'default' ? skin.primary : config.accent",
                 'user_buttons': '=config.buttons ?? []',
+                # Room around the navigation pad, on top of the gap every block has.
+                'sp': '=config.pad_spacing ?? 12',
             }
         return {
             **own,
@@ -383,6 +385,7 @@ class Remote:
         has_buttons = ' || '.join(f"(config.{name} ?? '{SECTIONS[name][1]}') == 'card'" for name in SECTIONS)
         has_buttons += f" || any(user_buttons, b => (b.place ?? '{BUTTON_PLACES['card']}') == '{BUTTON_PLACES['card']}')"
         has_right = f'({side} && {has_header}) || {has_buttons}'
+        space = lambda: {'type': 'spacer', 'size': '=sp'}
         group = lambda children, visible, **more: {'type': 'column', 'gap': GAP, 'align': 'stretch', 'visible': visible, 'children': children, **more}
         return {
             'type': 'box', 'padding': '=size.inset', 'let': self.let(),
@@ -391,8 +394,8 @@ class Remote:
             'child': {'type': 'column', 'gap': GAP, 'align': 'stretch', 'children': [
                 *self.hints("Pick a TV in this card's settings."),
                 header(f'=!({side}) && {has_header}'),
-                group([pad], f'=!({side}) && {has_pad}'),
-                {'type': 'row', 'gap': GAP * 2, 'align': 'start', 'visible': f'=({side} && {has_pad}) || {has_right}', 'children': [
+                group([space(), pad, space()], f'=!({side}) && {has_pad}', gap=0),
+                {'type': 'row', 'gap': f'={GAP * 2} + sp', 'align': 'start', 'visible': f'=({side} && {has_pad}) || {has_right}', 'children': [
                     group([pad], f'={side} && {has_pad}', flex=1),
                     group([header(f'={side} && {has_header}'), *self.movable('card')], '=' + has_right, flex=1),
                 ]},
@@ -509,6 +512,7 @@ def card_settings():
         {'key': 'double_tap', 'type': 'select', 'name': 'Touchpad double tap', 'default': 'none',
          'options': [choice('none', 'Nothing'), choice('back', 'Back'), choice('play_pause', 'Play/pause')]},
         {'key': 'pad_size', 'type': 'number', 'name': 'Navigation pad height', 'min': 120, 'max': 480, 'step': 20, 'default': 220},
+        {'key': 'pad_spacing', 'type': 'number', 'name': 'Navigation pad spacing', 'min': 0, 'max': 48, 'step': 4, 'default': 12},
         {'key': 'button_size', 'type': 'number', 'name': 'Button size', 'min': 32, 'max': 96, 'step': 4, 'default': 44},
         {'key': 'accent', 'type': 'color', 'name': 'Accent'},
         {'key': 'show_header', 'type': 'switch', 'name': 'Header: power, keyboard and More keys', 'default': True},

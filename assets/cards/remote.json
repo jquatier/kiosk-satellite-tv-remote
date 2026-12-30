@@ -8,6 +8,7 @@
   "ve": "=config.volume_entity ?? ''",
   "acc": "=config.accent == null || config.accent == '' || config.accent == 'default' ? skin.primary : config.accent",
   "user_buttons": "=config.buttons ?? []",
+  "sp": "=config.pad_spacing ?? 12",
   "tv": "=data.tv.tvs[e]",
   "p": "=data.tv.platforms[tv != null ? tv.platform : data.tv.domains[entity(e).domain]]",
   "k": "=p.keys",
@@ -121,10 +122,14 @@
    },
    {
     "type": "column",
-    "gap": 8,
+    "gap": 0,
     "align": "stretch",
     "visible": "=!((config.layout ?? 'stacked') == 'side') && (config.nav ?? 'dpad') != 'none' && (tv == null || p != null)",
     "children": [
+     {
+      "type": "spacer",
+      "size": "=sp"
+     },
      {
       "type": "texture",
       "renderer": "navpad",
@@ -143,12 +148,16 @@
        "muted": "=skin.muted",
        "accent": "=acc"
       }
+     },
+     {
+      "type": "spacer",
+      "size": "=sp"
      }
     ]
    },
    {
     "type": "row",
-    "gap": 16,
+    "gap": "=16 + sp",
     "align": "start",
     "visible": "=((config.layout ?? 'stacked') == 'side' && (config.nav ?? 'dpad') != 'none' && (tv == null || p != null)) || ((config.layout ?? 'stacked') == 'side' && (config.show_header ?? true)) || (config.nav_keys ?? 'card') == 'card' || (config.volume ?? 'card') == 'card' || (config.media ?? 'card') == 'card' || (config.apps_place ?? 'card') == 'card' || (config.text_keys ?? 'more') == 'card' || (config.tv_keys ?? 'more') == 'card' || (config.channels ?? 'more') == 'card' || (config.numpad ?? 'more') == 'card' || (config.colors ?? 'hidden') == 'card' || any(user_buttons, b => (b.place ?? 'On the card') == 'On the card')",
     "children": [

@@ -81,6 +81,7 @@ Or make a whole dashboard: **Start from template** offers **TV Room**, with the 
 | Hold a direction | **Repeat** sends the key again and again while held. **Long press** sends one long press |
 | Touchpad double tap | Nothing, Back or Play/pause. With a double tap set, a single tap waits a moment to see whether a second follows |
 | Navigation pad height | How tall the pad is |
+| Navigation pad spacing | Empty room around the pad, on top of the gap between buttons: above and below it when stacked, between it and the buttons when side by side. 0 packs the pad as tightly as the buttons |
 | Button size | How tall every button is. Icons, labels, app tiles and the volume slider grow with it |
 | Accent | The highlight color. The skin's own when left on Default |
 | Header | Shows or hides the row with power, the keyboard and More keys. The power icon is lit while the TV is on |
